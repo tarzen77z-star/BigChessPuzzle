@@ -321,7 +321,7 @@ main{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;
         <div class="panel-card" id="howtoCard">
           <div class="card-header"><span>How to play</span><button class="howto-close" onclick="hideHowto()" title="Hide this card">×</button></div>
           <div class="howto-body">
-            <p>Find the winning line. The badge tells you the goal: <b>Mate in N</b> means checkmate, <b>Win in N</b> means win material or a winning position.</p>
+            <p>Find the checkmate line. Every Lichess puzzle is a mate puzzle — the badge tells you how many moves to checkmate: <b>Mate in N</b>.</p>
             <p>Drag a piece to move. 💡 highlights the piece to move. 👁 shows the line — but peeking ends your streak.</p>
             <p><b>Lichess</b> is endless rated puzzles — a new one on every Next. <b>Classics</b> is 6 hand-picked mates.</p>
           </div>
@@ -1136,7 +1136,7 @@ function fetchNextLichess(){
   if(lichessLoading) return;
   lichessLoading = true;
   setStatus('loading','Loading a Lichess puzzle…','Fetching a real rated puzzle');
-  fetch('https://lichess.org/api/puzzle/next',{headers:{Accept:'application/json'}})
+  fetch('https://lichess.org/api/puzzle/next?angle=mate',{headers:{Accept:'application/json'}})
     .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
     .then(function(data){
       var puz = data.puzzle, gd = data.game;
