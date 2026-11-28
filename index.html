@@ -728,8 +728,10 @@ function onUp(e){
   if(!move){render();return;}
   var made = move.from+move.to;
 
-  // Validate player move against tree or linear solution
-  var isCorrect = false;
+  // Validate player move against tree or linear solution.
+  // Any move that delivers checkmate is correct, even if it is not the
+  // scripted solution move (a Lichess puzzle can have a faster mate).
+  var isCorrect = game.in_checkmate();
   var currentBranch = null;  // the branch dict for this player move
 
   if(tree){
